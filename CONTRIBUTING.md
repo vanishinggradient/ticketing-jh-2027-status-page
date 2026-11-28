@@ -23,10 +23,11 @@ command on every pull request.
 ## Pull requests
 
 - Keep one pull request per change and describe why it is needed.
-- Changes under `.github/` and `cron/` need the owner's review, so expect a
-  request for changes if you touch the workflow.
-- Never commit secrets or plaintext data. `status.json`, `history.json`,
-  `report.json` and `dump/` are generated and ignored.
+- Changes under `.github/` and `cron/`, and to `status.enc` or `history.enc`,
+  need the owner's review, so expect a request for changes if you touch those.
+- Never commit secrets or plaintext data. `status.json`, `history.json` and
+  `report.json` are generated and ignored. `dump/` is ignored too and never
+  published.
 - Do not edit `status.enc` or `history.enc` by hand. CI writes them to the
   `state` branch from the running monitor.
 
@@ -41,4 +42,5 @@ the repository, in a workflow file, or in a pull request comment.
 
 ## Reporting a security problem
 
-Email the owner directly instead of opening a public issue.
+Use the Security tab and pick Report a vulnerability. That opens a private
+advisory only the owner can read. Don't open a public issue for it.
