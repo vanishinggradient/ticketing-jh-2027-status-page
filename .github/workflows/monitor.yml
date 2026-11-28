@@ -3,6 +3,9 @@ name: Monitor Tickets
 on:
   workflow_dispatch:
 
+# No schedule: trigger. Runs are dispatched hourly from outside this repo,
+# so the cadence lives with the scheduler, not here.
+
 concurrency:
   group: ticket-monitor
   cancel-in-progress: true
