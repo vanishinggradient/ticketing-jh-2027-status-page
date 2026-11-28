@@ -26,11 +26,16 @@ It uses Meta's official **Instagram API with Instagram Login**. No scraping, no 
 
 5. Click **Generate token** next to the account. Development mode is enough for our own account, so no App Review is needed.
 
-6. Store the token as a repo secret. Don't paste it anywhere else:
+6. Store the token as a secret in the `production` environment. Don't paste it
+   anywhere else:
 
    ```
-   gh secret set IG_ACCESS_TOKEN -R vanishinggradient/ticketing-jh-2027-status-page
+   gh secret set IG_ACCESS_TOKEN --env production -R vanishinggradient/ticketing-jh-2027-status-page
    ```
+
+   The workflow in this repo doesn't read `IG_ACCESS_TOKEN` yet. The Events Log
+   tab is still filled in by hand, so this setup only pays off once the post
+   logger is wired into `monitor.yml`.
 
 7. Tell the ticketing lead it's done.
 
