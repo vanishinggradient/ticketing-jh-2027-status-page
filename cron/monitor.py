@@ -19,6 +19,7 @@ Env vars:
   KONFHUB_REFRESH_TOKEN  : Cognito refresh token for auth (required)
   KONFHUB_TOKEN          : Bearer token (optional, auto-refreshed if missing)
   ENABLE_PHASE_FLIP      : Set to "true" to allow write operations (default: false)
+  MONITOR_MODE           : "live" for real tickets, anything else for TEST-* only (default: test)
   GITHUB_TOKEN           : Auto-provided by GitHub Actions
 """
 
