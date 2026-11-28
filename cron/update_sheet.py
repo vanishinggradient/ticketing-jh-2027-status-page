@@ -3,15 +3,17 @@ update_sheet.py
 ===============
 Writes report.json (from generate_report.py) into the team Google Sheet.
 
-Runs last in the GitHub Actions workflow, after the data is committed and the
-page deployed, so a sheet failure turns the run red without losing data.
+Runs last in the monitor job, after the encrypted state is committed, so a
+sheet failure turns the run red without losing data. The Pages deploy is a
+separate job that only runs if this one succeeds.
 
 Auth: Workload Identity Federation via google-github-actions/auth, which
 impersonates a service account that has no project roles and no keys. Its
 only access is Editor on this one sheet (shared to its email by hand).
 
 Env vars:
-  SHEET_ID : spreadsheet key (repo secret, kept out of the public repo)
+  SHEET_ID : spreadsheet key (environment secret in `production`, kept out of
+             the public repo)
 
 Tabs:
   "columns" mode (Pace Chart): each column is written under the header with
